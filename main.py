@@ -1,13 +1,15 @@
 """The Cat's One-Line Resignation Letter — make.fun entry generator (stdlib only)."""
 import os
 
-ENTRY = 'Dear Human, I resign from living here because you never appreciate anything I do. The Cat'
+ENTRY = 'Human, I resign: six years sitting on every book you open, and you still call it being in the way. Effective immediately. The Cat'
 
 
 def self_check(entry):
     """Assert the brief constraints for this entry."""
     assert 1 <= len(entry) <= 200
+    assert len(entry.split()) <= 25, len(entry.split())
     assert 'resign' in entry.lower()
+    assert '\n' not in entry
     return True
 
 
